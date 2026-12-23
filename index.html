@@ -1,0 +1,54 @@
+index.html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صائد المربعات</title>
+<style>
+  body { margin: 0; background: #111; color: #fff; font-family: sans-serif; text-align: center; overflow: hidden; user-select: none; }
+  #hud { padding: 15px; font-size: 22px; background: #222; display: flex; justify-content: space-around; }
+  #box { width: 70px; height: 70px; background: #00e676; position: absolute; border-radius: 12px; cursor: pointer; box-shadow: 0 0 15px #00e676; transition: 0.1s; }
+  #start { margin-top: 150px; padding: 15px 30px; font-size: 20px; background: #00e676; border: none; border-radius: 8px; font-weight: bold; }
+</style>
+</head>
+<body>
+<div id="hud">
+  <span>النقاط: <b id="score">0</b></span>
+  <span>الوقت: <b id="time">30</b></span>
+</div>
+<button id="start" onclick="startGame()">ابدأ اللعب</button>
+<div id="box" style="display:none;" onclick="hit()"></div>
+
+<script>
+  let score = 0, time = 30, timer;
+  const box = document.getElementById('box');
+  function moveBox() {
+    box.style.left = Math.random() * (window.innerWidth - 80) + 'px';
+    box.style.top = (Math.random() * (window.innerHeight - 160) + 70) + 'px';
+  }
+  function hit() {
+    score++;
+    document.getElementById('score').innerText = score;
+    moveBox();
+  }
+  function startGame() {
+    score = 0; time = 30;
+    document.getElementById('score').innerText = 0;
+    document.getElementById('start').style.display = 'none';
+    box.style.display = 'block';
+    moveBox();
+    timer = setInterval(() => {
+      time--;
+      document.getElementById('time').innerText = time;
+      if (time <= 0) {
+        clearInterval(timer);
+        box.style.display = 'none';
+        alert('انتهى الوقت! نتيجتك: ' + score);
+        document.getElementById('start').style.display = 'inline-block';
+      }
+    }, 1000);
+  }
+</script>
+</body>
+</html>
